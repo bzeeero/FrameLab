@@ -332,10 +332,10 @@ $('discardNewWall').onclick=animateNewWall;
 $('saveNewWall').onclick=async()=>{if(newWallBusy)return;let csv;try{csv=exportProject();}catch(e){$('newWallError').textContent='Could not prepare export: '+e.message;$('newWallError').hidden=false;return;}await animateNewWall();download(csv,'FrameLab_wall_project.csv','text/csv;charset=utf-8');};
 // Complete the visual transition before handing control to the browser.
 for(const [id,title,subtitle] of [
- ['saveWall','Wall export','Preparing editable CSV'],
- ['exportCSV','Cut list export','Preparing material CSV'],
- ['exportSVG','Diagram export','Preparing SVG download'],
- ['print','Preparing print','Preparing the printable wall layout']
+ ['saveWall','Preparing wall CSV...','Loading...'],
+ ['exportCSV','Preparing cut list CSV...','Loading...'],
+ ['exportSVG','Preparing wall SVG...','Loading...'],
+ ['print','Preparing print...','Loading...']
 ]){const original=$(id).onclick;$(id).onclick=async function(e){if(newWallBusy)return;try{await operationTransition(title,subtitle,undefined,id,id==='print'?'':'out',id==='exportSVG'?'SVG':'CSV');original.call(this,e);}catch(err){$('fileStatus').textContent='Operation failed: '+err.message;}};}
 $('wallFile').onchange=async()=>{const f=$('wallFile').files[0];if(!f||newWallBusy)return;await operationTransition('Importing wall','Reading your saved design',async()=>{try{if(f.size>5000000)throw Error('Project file is too large.');const content=await f.text();importProject(content);$('fileStatus').textContent='Imported '+f.name+'.';$('newWallTransition').querySelector('.projectTitle').textContent='Wall imported';$('newWallTransition').querySelector('.projectSub').textContent='Your saved design is ready';}catch(e){$('fileStatus').textContent='Import failed: '+e.message+' Current wall retained.';$('newWallTransition').querySelector('.projectTitle').textContent='Import failed';$('newWallTransition').querySelector('.projectSub').textContent='Current wall retained';}},'loadWall','in','CSV');};
 const groups=[
