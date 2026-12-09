@@ -1,5 +1,5 @@
 # **FrameLab**             
-### [AI Disclosure](#important-before-using-framelab)
+[Jump to AI Disclosure](#important-before-using-framelab)
 
 FrameLab is a self-contained wall framing tool that runs on any device from an HTML file. It was built to make it easy to lay out a framed wall, position doors and windows, and generate an optimized cut list with a lumber shopping plan. FrameLab makes the path from idea to cut list quick and simple.<br/>
   
@@ -12,7 +12,8 @@ FrameLab is a self-contained wall framing tool that runs on any device from an H
 - **<ins>Print out your plans.</ins>** FrameLab provides a convenient "**Print**" button to bring your digital plans to paper. The preview diagram, cut list, and shopping list are all able to be printed out, allowing you to give copies to multiple people if you like. 
 
 # ⚠️Important: Before Using FrameLab 
-Before using FrameLab, be aware that this is an AI generated application that may have errors 
+Before using FrameLab, be aware that this is an application that I created mostly using AI, meaning it ~~may~~ **_will_** have errors. Because of this, I would use this application at your own risk when using it for anything important. It is very useful for educational purposes, like in school construction classes (its original design purpose), or potentially for small, not-to-code structures. Always check local code requirements before building something on your own property, for example, and check manufacturer specs for rough opening sizes on doors and windows.   
+  
 
 
 
